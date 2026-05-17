@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useCallback, useId, useState } from "react";
 
+import { MagneticButton } from "@/components/ui/magnetic";
 import { cn } from "@/lib/utils";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
@@ -150,14 +151,16 @@ export function ContactTerminal() {
       >
         <div className="flex flex-wrap gap-2" aria-label="Quick subject tags">
           {QUICK_SUBJECTS.map((s) => (
-            <button
+            <MagneticButton
               key={s}
               type="button"
+              strength={0.16}
+              cursorTone="ghost"
               onClick={() => setSubject(s)}
               className="rounded-full border border-border-subtle/80 bg-bg-overlay/60 px-3 py-1 text-xs font-medium text-text-muted transition-colors hover:border-accent/40 hover:text-accent"
             >
               {s}
-            </button>
+            </MagneticButton>
           ))}
         </div>
 

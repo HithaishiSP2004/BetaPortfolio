@@ -52,7 +52,27 @@ npm run dev
 npm run build
 ```
 
-**Resumes:** add two PDFs to `web/public/` with these exact names so the hero and contact downloads work: `resume-cybersecurity.pdf`, `resume-software-developer.pdf`. To use different filenames, edit `src/config/resumes.ts`.
+**Resumes:** add to `web/public/`: `Hithaishi_Cybersecurity_Resume.pdf`, `Hithaishi_SWE_Resume.pdf` (see `src/config/resumes.ts`).
+
+## Level 2
+
+- **L2.1** — Live Intelligence Terminal at `#overview` (`terminal-data.ts`, `use-terminal-playback.ts`).
+- **L2.7** — Ultrawide: `SectionContainer`, fluid type tokens in `globals.css`.
+- **L2.6** — Hero ops hub: `HeroWidgets`, `HeroProfile` parallax, `hero-status.ts`.
+
+- **L2.2** — Skills constellation at `#skills` (`skills.ts`, magnetic orbit desktop, swipe clusters mobile).
+
+- **L2.3** — Project theater: GSAP scroll depth (desktop), snap stack (mobile), preview panels + status on cards.
+
+- **L2.4** — Shared `IntelligencePanel` for project + hackathon modals (spatial open, tilt, glass chrome).
+
+- **L2.5** — Education at `#education` (`education.ts`, expandable cards, dossier modal, nav “Edu”).
+
+- **L2.8** — Global live background in `SiteShell` (CSS nebula + canvas particles, section-aware intensity).
+
+- **L2.9** — Microinteractions: magnetic controls, icon wiggle, cursor halo sync, sparse particle burst on hero CTA.
+
+- **L2.10** — Premium footer + **NextIn Studios** section (`#studio`): mission, ventures, footer studio column, hero founder link.
 
 ## Next
 

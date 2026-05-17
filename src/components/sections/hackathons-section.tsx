@@ -3,6 +3,7 @@
 import { AnimatePresence } from "framer-motion";
 
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
+import { SectionContainer } from "@/components/layout/section-container";
 import { HackathonMissionCard } from "@/components/hackathons/hackathon-mission-card";
 import { HackathonModal } from "@/components/hackathons/hackathon-modal";
 import { HACKATHONS } from "@/data/hackathons";
@@ -15,17 +16,17 @@ export function HackathonsSection() {
     <section
       id="hackathons"
       aria-labelledby="hackathons-heading"
-      className="scroll-mt-28 border-t border-border-subtle/50 px-4 py-20 md:scroll-mt-32 md:px-6 md:py-28"
+      className="scroll-mt-28 border-t border-border-subtle/50 py-20 md:scroll-mt-32 md:py-28"
     >
       <HackathonModal />
-      <div className="mx-auto max-w-6xl">
+      <SectionContainer wide>
         <ScrollReveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-violet">
             Hackathon theater
           </p>
           <h2
             id="hackathons-heading"
-            className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl"
+            className="text-fluid-h2 mt-3 max-w-3xl font-semibold tracking-tight"
           >
             Compressed build cycles — mission cards, dossiers, and proof under
             clock pressure.
@@ -48,7 +49,7 @@ export function HackathonsSection() {
             ))}
           </AnimatePresence>
         </div>
-      </div>
+      </SectionContainer>
     </section>
   );
 }

@@ -119,7 +119,7 @@ export const PROJECTS: Project[] = [
     excerpt:
       "NextIn-original product in stealth: new interaction model and philosophy-first dating experience.",
     overview:
-      "Flow is a dating app being built under NextIn — designed to offer a completely new kind of connection experience. Currently in design phase and intentionally kept in stealth mode.",
+      "Flow is a dating app I'm designing under my NextIn Studios dream brand (not a registered company yet) — a new kind of connection experience. Currently in design phase and intentionally kept in stealth mode.",
     highlights: [
       "Full concept protected during design phase",
       "UI/UX exploration in Figma with a unique interaction model",

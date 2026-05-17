@@ -1,25 +1,41 @@
 "use client";
 
-import { useMotionValue, useSpring } from "framer-motion";
-import { m } from "framer-motion";
+import { useMotionValue, useSpring, m } from "framer-motion";
 import { useEffect, useState } from "react";
 
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { cn } from "@/lib/utils";
+import { useCursorInteraction } from "@/store/cursor-interaction";
 
 const TRAIL = 6;
+
+const RING_SCALE: Record<string, number> = {
+  default: 1,
+  hover: 1.32,
+  primary: 1.5,
+  press: 0.78,
+};
 
 export function CustomCursor() {
   const coarse = useMediaQuery("(pointer: coarse)", false);
   const reduced = usePrefersReducedMotion();
+  const mode = useCursorInteraction((s) => s.mode);
   const [trail, setTrail] = useState<{ x: number; y: number }[]>([]);
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const sx = useSpring(x, { stiffness: 520, damping: 36, mass: 0.35 });
   const sy = useSpring(y, { stiffness: 520, damping: 36, mass: 0.35 });
-
+  const ringScale = useSpring(RING_SCALE.default, {
+    stiffness: 400,
+    damping: 28,
+  });
   const active = !coarse && !reduced;
+
+  useEffect(() => {
+    ringScale.set(RING_SCALE[mode] ?? 1);
+  }, [mode, ringScale]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("hide-system-cursor", active);
@@ -43,6 +59,13 @@ export function CustomCursor() {
 
   if (!active) return null;
 
+  const ringClass =
+    mode === "primary"
+      ? "border-cyan/60 shadow-[0_0_32px_rgba(34,211,238,0.45)]"
+      : mode === "press"
+        ? "border-accent/70"
+        : "border-accent/55 shadow-[0_0_24px_rgba(8,247,163,0.35)]";
+
   return (
     <>
       {trail.map((pt, i) => (
@@ -60,7 +83,10 @@ export function CustomCursor() {
       ))}
       <m.div
         aria-hidden
-        className="pointer-events-none fixed z-[601] h-8 w-8 rounded-full border border-accent/55 mix-blend-screen shadow-[0_0_24px_rgba(8,247,163,0.35)]"
+        className={cn(
+          "pointer-events-none fixed z-[601] h-8 w-8 rounded-full border mix-blend-screen",
+          ringClass
+        )}
         style={{
           position: "fixed",
           left: sx,
@@ -69,6 +95,7 @@ export function CustomCursor() {
           height: 32,
           marginLeft: -16,
           marginTop: -16,
+          scale: ringScale,
         }}
       />
       <m.div

@@ -1,8 +1,10 @@
 import {
   BookOpen,
   Briefcase,
+  GraduationCap,
   Home,
   LayoutGrid,
+  Orbit,
   Radio,
   Trophy,
   type LucideIcon,
@@ -21,10 +23,17 @@ export const NAV_SECTIONS: NavItem[] = [
   { id: "hero", label: "Home", shortLabel: "Home", href: "#hero", icon: Home },
   {
     id: "overview",
-    label: "Command deck",
-    shortLabel: "Deck",
+    label: "Live terminal",
+    shortLabel: "Terminal",
     href: "#overview",
     icon: LayoutGrid,
+  },
+  {
+    id: "skills",
+    label: "Skills",
+    shortLabel: "Skills",
+    href: "#skills",
+    icon: Orbit,
   },
   {
     id: "projects",
@@ -39,6 +48,13 @@ export const NAV_SECTIONS: NavItem[] = [
     shortLabel: "Hack",
     href: "#hackathons",
     icon: Trophy,
+  },
+  {
+    id: "education",
+    label: "Education",
+    shortLabel: "Edu",
+    href: "#education",
+    icon: GraduationCap,
   },
   {
     id: "research",

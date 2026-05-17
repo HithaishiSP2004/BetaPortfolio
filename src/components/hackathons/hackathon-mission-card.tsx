@@ -5,6 +5,7 @@ import { Crosshair, Trophy } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 
 import { useHackathonModal } from "@/store/hackathon-modal";
+import { useCursorInteraction } from "@/store/cursor-interaction";
 import type { Hackathon } from "@/types/hackathon";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +27,7 @@ type Props = { hack: Hackathon; reducedMotion: boolean };
 
 export function HackathonMissionCard({ hack, reducedMotion }: Props) {
   const open = useHackathonModal((s) => s.open);
+  const setCursorMode = useCursorInteraction((s) => s.setMode);
   const ref = useRef<HTMLButtonElement>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
@@ -41,7 +43,10 @@ export function HackathonMissionCard({ hack, reducedMotion }: Props) {
     [reducedMotion]
   );
 
-  const reset = () => setTilt({ rx: 0, ry: 0 });
+  const reset = () => {
+    setTilt({ rx: 0, ry: 0 });
+    setCursorMode("default");
+  };
 
   return (
     <m.button
@@ -54,6 +59,7 @@ export function HackathonMissionCard({ hack, reducedMotion }: Props) {
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       whileHover={reducedMotion ? undefined : { scale: 1.012 }}
       whileTap={{ scale: 0.99 }}
+      onPointerEnter={() => setCursorMode("hover")}
       onPointerMove={onMove}
       onPointerLeave={reset}
       onPointerCancel={reset}

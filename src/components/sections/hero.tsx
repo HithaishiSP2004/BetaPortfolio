@@ -1,12 +1,18 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { ChevronDown, FileDown, Github, Linkedin, Sparkles } from "lucide-react";
 
+import { SectionContainer } from "@/components/layout/section-container";
+import { HeroProfile } from "@/components/sections/hero-profile";
+import { HeroWidgets } from "@/components/sections/hero-widgets";
+import { IconWiggle } from "@/components/ui/icon-wiggle";
+import { MagneticAnchor, MagneticLink } from "@/components/ui/magnetic";
+import { NextinBrand } from "@/components/ui/nextin-brand";
+import { useParticleBurst } from "@/components/ui/particle-burst";
 import { RESUMES } from "@/config/resumes";
 import { useHeroPointerStore } from "@/store/hero-pointer";
 
@@ -47,6 +53,7 @@ export function Hero() {
   const wrapRef = useRef<HTMLElement>(null);
   const webgl = useWebGLHero();
   const [roleIdx, setRoleIdx] = useState(0);
+  const { trigger: burst, BurstLayer } = useParticleBurst();
 
   useEffect(() => {
     const id = window.setInterval(
@@ -59,7 +66,9 @@ export function Hero() {
   const onPointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
     const el = wrapRef.current;
     if (!el) return;
-    useHeroPointerStore.getState().setFromRect(e.clientX, e.clientY, el.getBoundingClientRect());
+    useHeroPointerStore
+      .getState()
+      .setFromRect(e.clientX, e.clientY, el.getBoundingClientRect());
   }, []);
 
   const onPointerLeave = useCallback(() => {
@@ -72,7 +81,7 @@ export function Hero() {
       id="hero"
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
-      className="relative flex min-h-dvh flex-col justify-end overflow-hidden pb-20 pt-28 md:justify-center md:pb-24 md:pt-20"
+      className="relative flex min-h-dvh min-h-[100svh] flex-col justify-end overflow-hidden pb-20 pt-28 md:justify-center md:pb-24 md:pt-20"
     >
       <div
         className="pointer-events-none absolute inset-0 z-0"
@@ -88,132 +97,135 @@ export function Hero() {
       />
       <div className="absolute inset-0 z-[2] bg-gradient-to-b from-bg-base/20 via-bg-base/55 to-bg-base md:via-bg-base/65" />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 md:flex-row md:items-center md:gap-14 lg:gap-20">
-        <div className="max-w-xl flex-1">
-          <m.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-overlay px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-accent backdrop-blur-md sm:text-xs"
-          >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden />
-            Open to Cybersecurity · SOC · Software roles
-          </m.div>
-
-          <m.h1
-            className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight text-text-primary sm:text-5xl lg:text-6xl"
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="block text-text-muted">Hithaishi S P</span>
-            <span className="mt-2 block bg-gradient-to-r from-text-primary via-accent to-cyan bg-clip-text text-transparent">
-              <AnimatePresence mode="wait">
-                <m.span
-                  key={ROLES[roleIdx]}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-block"
-                >
-                  {ROLES[roleIdx]}
-                </m.span>
-              </AnimatePresence>
-            </span>
-          </m.h1>
-
-          <m.p
-            className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-text-muted sm:text-lg"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          >
-            MCA Cybersecurity student — ethical hacking, SIEM, threat detection — and
-            full-stack curiosity for shipping real products with AI-assisted velocity.
-          </m.p>
-
-          <m.div
-            className="mt-8 flex flex-wrap items-center gap-3"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <m.a
-              href="https://www.linkedin.com/in/hithaishi-s-p-192a0a244/"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-elevated px-5 py-2.5 text-sm font-medium text-text-primary shadow-[0_0_24px_rgba(8,247,163,0.08)] transition-colors hover:border-accent/40 hover:text-accent"
+      <SectionContainer wide className="relative z-10">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10 xl:gap-14 2xl:gap-16">
+          <div className="lg:col-span-5 xl:col-span-4">
+            <m.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-overlay px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-accent backdrop-blur-md sm:text-xs"
             >
-              <Linkedin className="h-4 w-4" aria-hidden />
-              LinkedIn
-            </m.a>
-            <m.a
-              href="https://github.com/HithaishiSP2004"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-elevated px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-accent/40 hover:text-accent"
-            >
-              <Github className="h-4 w-4" aria-hidden />
-              GitHub
-            </m.a>
-            <Link
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg-base shadow-[0_0_32px_rgba(8,247,163,0.35)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
-            >
-              View projects
-            </Link>
-          </m.div>
+              <IconWiggle icon={Sparkles} className="h-3.5 w-3.5" />
+              Cyber operations hub
+            </m.div>
 
-          <m.div
-            className="mt-4 flex flex-wrap gap-2"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {RESUMES.map((r) => (
-              <m.a
-                key={r.id}
-                href={r.href}
-                download={r.downloadAs}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 rounded-full border border-border-subtle/90 bg-bg-overlay/70 px-4 py-2 text-xs font-medium text-text-muted backdrop-blur-md transition-colors hover:border-accent/35 hover:text-accent sm:text-sm"
+            <m.h1
+              className="text-fluid-hero mt-6 font-semibold tracking-tight text-text-primary"
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="block text-text-muted">Hithaishi S P</span>
+              <span className="mt-2 block bg-gradient-to-r from-text-primary via-accent to-cyan bg-clip-text text-transparent">
+                <AnimatePresence mode="wait">
+                  <m.span
+                    key={ROLES[roleIdx]}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-block"
+                  >
+                    {ROLES[roleIdx]}
+                  </m.span>
+                </AnimatePresence>
+              </span>
+            </m.h1>
+
+            <m.p
+              className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-text-muted sm:text-lg 2xl:max-w-2xl"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            >
+              MCA Cybersecurity student — ethical hacking, SIEM, threat detection — and
+              full-stack curiosity for shipping real products with AI-assisted velocity.
+            </m.p>
+            <m.p
+              className="mt-3 text-sm text-text-muted"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Dream startup · building apps under{" "}
+              <Link
+                href="#studio"
+                className="font-medium text-accent underline-offset-4 hover:underline"
               >
-                <FileDown className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
-                {r.label}
-              </m.a>
-            ))}
-          </m.div>
-        </div>
+                <NextinBrand size="sm" className="inline" />
+              </Link>
+              {" "}
+              (not registered yet — my build brand)
+            </m.p>
 
-        <m.div
-          className="relative mx-auto flex w-full max-w-[280px] flex-1 justify-center md:mx-0 md:max-w-none"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div
-            aria-hidden
-            className="absolute -inset-6 rounded-full bg-gradient-to-tr from-accent/25 via-cyan/15 to-violet/20 blur-3xl md:-inset-10"
-          />
-          <div className="relative aspect-square w-full max-w-[260px] overflow-hidden rounded-3xl border border-border-subtle bg-bg-raised shadow-[0_0_0_1px_rgba(8,247,163,0.12),0_24px_80px_rgba(0,0,0,0.45)] md:max-w-[300px]">
-            <Image
-              src="/profile.jpg"
-              alt="Hithaishi S P"
-              fill
-              priority
-              sizes="(max-width: 768px) 260px, 300px"
-              className="object-cover"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg-base/50 via-transparent to-transparent" />
+            <m.div
+              className="mt-8 flex flex-wrap items-center gap-3"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <MagneticLink
+                href="https://www.linkedin.com/in/hithaishi-s-p-192a0a244/"
+                external
+                cursorTone="ghost"
+                className="items-center gap-2 rounded-full border border-border-subtle bg-surface-elevated px-5 py-2.5 text-sm font-medium text-text-primary shadow-[0_0_24px_rgba(8,247,163,0.08)] transition-colors hover:border-accent/40 hover:text-accent"
+              >
+                <IconWiggle icon={Linkedin} className="h-4 w-4" />
+                LinkedIn
+              </MagneticLink>
+              <MagneticLink
+                href="https://github.com/HithaishiSP2004"
+                external
+                cursorTone="ghost"
+                className="items-center gap-2 rounded-full border border-border-subtle bg-surface-elevated px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:border-accent/40 hover:text-accent"
+              >
+                <IconWiggle icon={Github} className="h-4 w-4" />
+                GitHub
+              </MagneticLink>
+              <div className="relative inline-block" onClick={burst}>
+                <MagneticLink
+                  href="#projects"
+                  cursorTone="primary"
+                  className="items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg-base shadow-[0_0_32px_rgba(8,247,163,0.35)]"
+                >
+                  View projects
+                </MagneticLink>
+                <BurstLayer />
+              </div>
+            </m.div>
+
+            <m.div
+              className="mt-4 flex flex-wrap gap-2"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {RESUMES.map((r) => (
+                <MagneticAnchor
+                  key={r.id}
+                  href={r.href}
+                  download={r.downloadAs}
+                  cursorTone="ghost"
+                  strength={0.22}
+                  className="items-center gap-2 rounded-full border border-border-subtle/90 bg-bg-overlay/70 px-4 py-2 text-xs font-medium text-text-muted backdrop-blur-md transition-colors hover:border-accent/35 hover:text-accent sm:text-sm"
+                >
+                  <IconWiggle icon={FileDown} className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                  {r.label}
+                </MagneticAnchor>
+              ))}
+            </m.div>
           </div>
-        </m.div>
-      </div>
+
+          <div className="flex justify-center lg:col-span-4 xl:col-span-4">
+            <HeroProfile />
+          </div>
+
+          <div className="lg:col-span-12 xl:col-span-4">
+            <HeroWidgets />
+          </div>
+        </div>
+      </SectionContainer>
 
       <m.div
         className="pointer-events-none absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 md:block"

@@ -1,8 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import Link from "next/link";
-
+import { NavMagneticLink } from "@/components/layout/nav-magnetic-link";
 import { NAV_SECTIONS } from "@/config/nav";
 import { cn } from "@/lib/utils";
 
@@ -19,12 +18,12 @@ export function FloatingNav({ activeId }: { activeId: string }) {
         {NAV_SECTIONS.map((item) => {
           const active = activeId === item.id;
           return (
-            <Link
+            <NavMagneticLink
               key={item.id}
               href={item.href}
-              aria-current={active ? "page" : undefined}
+              active={active}
               className={cn(
-                "relative rounded-full px-4 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base",
+                "relative block rounded-full px-4 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-base",
                 active
                   ? "text-accent"
                   : "text-text-muted hover:text-text-primary"
@@ -33,12 +32,12 @@ export function FloatingNav({ activeId }: { activeId: string }) {
               {active ? (
                 <m.span
                   layoutId="nav-pill"
-                  className="absolute inset-0 -z-10 rounded-full bg-accent/12 ring-1 ring-accent/35"
+                  className="absolute inset-0 -z-10 rounded-full bg-accent/12 ring-1 ring-accent/35 shadow-[0_0_20px_rgba(8,247,163,0.15)]"
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
                 />
               ) : null}
               {item.label}
-            </Link>
+            </NavMagneticLink>
           );
         })}
       </nav>

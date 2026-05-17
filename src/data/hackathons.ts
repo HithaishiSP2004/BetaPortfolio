@@ -17,7 +17,7 @@ export const HACKATHONS: Hackathon[] = [
       "Conversational AI BI: dynamic CSV profiling, multi-tab analysis, and cross-checked AI outputs against real data.",
     problem:
       "Analysts and students need instant insight from messy CSVs without writing SQL or memorizing chart types under hackathon time pressure.",
-    team: "Solo build with NextIn Studios branding — full-stack + prompt + UX owned end-to-end.",
+    team: "Solo build under my NextIn Studios dream brand (unregistered) — full-stack + prompt + UX end-to-end.",
     overview:
       "Built a conversational AI-powered BI dashboard that converts plain English questions into interactive data visualizations instantly, aimed at a GeeksforGeeks hackathon audience that values speed and clarity.",
     highlights: [

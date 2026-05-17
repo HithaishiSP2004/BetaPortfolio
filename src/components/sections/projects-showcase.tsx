@@ -1,21 +1,24 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
+import { MagneticButton } from "@/components/ui/magnetic";
+import { SectionContainer } from "@/components/layout/section-container";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectModal } from "@/components/projects/project-modal";
-import {
-  PROJECT_FILTERS,
-  PROJECTS,
-} from "@/data/projects";
-import type { ProjectCategory } from "@/types/project";
+import { PROJECT_FILTERS, PROJECTS } from "@/data/projects";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { useProjectTheaterScroll } from "@/hooks/use-project-theater-scroll";
 import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion";
+import type { ProjectCategory } from "@/types/project";
 import { cn } from "@/lib/utils";
 
 export function ProjectsShowcase() {
   const reduced = usePrefersReducedMotion();
+  const isLg = useMediaQuery("(min-width: 1024px)");
+  const stageRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<"all" | ProjectCategory>("all");
 
   const visible = useMemo(() => {
@@ -23,28 +26,35 @@ export function ProjectsShowcase() {
     return PROJECTS.filter((p) => p.category === filter);
   }, [filter]);
 
+  useProjectTheaterScroll(
+    stageRef,
+    "[data-project-theater-card]",
+    isLg && !reduced,
+    [visible, filter]
+  );
+
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-28 border-t border-border-subtle/50 px-4 py-20 md:scroll-mt-32 md:px-6 md:py-28"
+      className="scroll-mt-28 border-t border-border-subtle/50 py-20 md:scroll-mt-32 md:py-28"
     >
       <ProjectModal />
-      <div className="mx-auto max-w-6xl">
+      <SectionContainer wide>
         <ScrollReveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-cyan">
             Project theater
           </p>
           <h2
             id="projects-heading"
-            className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl"
+            className="text-fluid-h2 mt-3 max-w-3xl font-semibold tracking-tight"
           >
-            Mission dossiers — security engineering, ML systems, and product-grade
-            web.
+            Mission dossiers — scroll the operations floor or swipe the stack on
+            mobile.
           </h2>
           <p className="mt-4 max-w-2xl text-text-muted">
-            Filter the grid, open any tile for architecture, highlights, and outbound
-            links. Built for recruiters who want depth, not buzzwords.
+            Depth-scrubbed entries on desktop; kinetic snap cards on smaller
+            screens. Open any dossier for architecture, build log, and links.
           </p>
         </ScrollReveal>
 
@@ -57,11 +67,13 @@ export function ProjectsShowcase() {
             {PROJECT_FILTERS.map((f) => {
               const active = filter === f.id;
               return (
-                <button
+                <MagneticButton
                   key={f.id}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  strength={0.18}
+                  cursorTone={active ? "primary" : "ghost"}
                   onClick={() => setFilter(f.id)}
                   className={cn(
                     "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
@@ -71,24 +83,33 @@ export function ProjectsShowcase() {
                   )}
                 >
                   {f.label}
-                </button>
+                </MagneticButton>
               );
             })}
           </div>
         </ScrollReveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div
+          ref={stageRef}
+          className={cn(
+            "mt-10",
+            isLg && !reduced
+              ? "mx-auto max-w-4xl space-y-10 [perspective:1400px] 2xl:max-w-5xl"
+              : "-mx-[var(--section-pad-x)] flex gap-4 overflow-x-auto overscroll-x-contain px-[var(--section-pad-x)] pb-4 snap-x snap-mandatory lg:mx-0 lg:grid lg:max-w-none lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:pb-0 lg:snap-none"
+          )}
+        >
           <AnimatePresence mode="popLayout">
             {visible.map((p) => (
               <ProjectCard
                 key={p.id}
                 project={p}
-                reducedMotion={reduced}
+                reducedMotion={reduced || !isLg}
+                layout={isLg ? "theater" : "stack"}
               />
             ))}
           </AnimatePresence>
         </div>
-      </div>
+      </SectionContainer>
     </section>
   );
 }

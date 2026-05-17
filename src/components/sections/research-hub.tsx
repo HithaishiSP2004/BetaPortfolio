@@ -11,6 +11,7 @@ import {
 import { useMemo, useState } from "react";
 
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
+import { SectionContainer } from "@/components/layout/section-container";
 import { BLOG_POSTS, MEDIUM_PROFILE } from "@/data/blogs";
 import {
   RESEARCH_FILTERS,
@@ -36,16 +37,16 @@ export function ResearchHub() {
     <section
       id="research"
       aria-labelledby="research-heading"
-      className="scroll-mt-28 border-t border-border-subtle/50 px-4 py-20 md:scroll-mt-32 md:px-6 md:py-28"
+      className="scroll-mt-28 border-t border-border-subtle/50 py-20 md:scroll-mt-32 md:py-28"
     >
-      <div className="mx-auto max-w-6xl">
+      <SectionContainer wide>
         <ScrollReveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">
             Knowledge archive
           </p>
           <h2
             id="research-heading"
-            className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl"
+            className="text-fluid-h2 mt-3 max-w-3xl font-semibold tracking-tight"
           >
             Research lab — blogs, papers, and community signal in one hub.
           </h2>
@@ -249,7 +250,7 @@ export function ResearchHub() {
             </span>
           </div>
         </ScrollReveal>
-      </div>
+      </SectionContainer>
     </section>
   );
 }

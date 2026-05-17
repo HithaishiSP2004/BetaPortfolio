@@ -3,6 +3,7 @@
 import { FileDown, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
+import { SectionContainer } from "@/components/layout/section-container";
 import { RESUMES } from "@/config/resumes";
 import { ContactTerminal } from "@/components/sections/contact-terminal";
 
@@ -11,16 +12,16 @@ export function ContactBand() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-28 border-t border-border-subtle/50 px-4 py-20 md:scroll-mt-32 md:px-6 md:pb-32 md:pt-28"
+      className="scroll-mt-28 border-t border-border-subtle/50 py-20 md:scroll-mt-32 md:pb-32 md:pt-28"
     >
-      <div className="mx-auto max-w-6xl">
+      <SectionContainer wide>
         <ScrollReveal>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-violet">
             Signal channel
           </p>
           <h2
             id="contact-heading"
-            className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl"
+            className="text-fluid-h2 mt-3 font-semibold tracking-tight"
           >
             Open frequency — terminal uplink, Firestore archive, GA4 when
             enabled.
@@ -118,7 +119,7 @@ export function ContactBand() {
         </ScrollReveal>
 
         <ContactTerminal />
-      </div>
+      </SectionContainer>
     </section>
   );
 }
